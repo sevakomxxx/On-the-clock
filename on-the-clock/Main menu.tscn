@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dtesfqn3y8a24"]
+
+[ext_resource type="Script" uid="uid://y2f5j86xq80y" path="res://main_menu.gd" id="1_7jlr6"]
+
+[node name="Main menu" type="Node2D" unique_id=941178630]
+script = ExtResource("1_7jlr6")
+
+[node name="Button_manager" type="Control" parent="." unique_id=1081240074]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Button_manager" unique_id=2098940668]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 443.0
+offset_top = 103.0
+offset_right = 703.0
+offset_bottom = 191.0
+text = "Start"
+
+[node name="Option" type="Button" parent="Button_manager" unique_id=2074395921]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 204.0
+offset_right = 704.0
+offset_bottom = 298.0
+text = "Option"
+
+[node name="Quit" type="Button" parent="Button_manager" unique_id=981008435]
+layout_mode = 0
+offset_left = 452.0
+offset_top = 319.0
+offset_right = 732.0
+offset_bottom = 422.0
+text = "Quit"
+
+[connection signal="pressed" from="Button_manager/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Button_manager/Option" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="Button_manager/Quit" to="." method="_on_quit_pressed"]
