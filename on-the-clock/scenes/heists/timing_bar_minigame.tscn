@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/timing_bar_minigame.gd" id="1_minigame"]
+[ext_resource type="Texture2D" path="res://assets/ui/borders/panel-border-000.png" id="2_border"]
+[ext_resource type="Script" path="res://scripts/timing_bar.gd" id="3_bar"]
+
+[node name="TimingBarMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_minigame")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_type_variation = &"DecoratedPanel"
+
+[node name="Border" type="NinePatchRect" parent="Center/Panel"]
+modulate = Color(0.93, 0.74, 0.38, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_border")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.74, 0.38, 1)
+theme_override_font_sizes/font_size = 32
+text = "Heist"
+horizontal_alignment = 1
+
+[node name="Wariness" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.62, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BarSpacer" type="Control" parent="Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="TimingBar" type="Control" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_bar")
+
+[node name="BarSpacer2" type="Control" parent="Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="Result" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.75, 0.68, 1)
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NextButton" type="Button" parent="Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Next mark"
+
+[node name="LeaveButton" type="Button" parent="Center/Panel/Margin/Box/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Walk away"
+
+[connection signal="pressed" from="Center/Panel/Margin/Box/Buttons/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/Box/Buttons/LeaveButton" to="." method="_on_leave_button_pressed"]

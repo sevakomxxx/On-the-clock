@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HeistData" format=3]
+
+[ext_resource type="Script" path="res://scripts/heist_data.gd" id="1_heist"]
+
+[resource]
+script = ExtResource("1_heist")
+id = &"pickpocket_market"
+display_name = "Pickpocketing"
+description = "Blend into the crowd and lift wallets, one mark at a time. Each mark takes 30 minutes. Get noticed and you have to run."
+open_from_hour = 8
+open_to_hour = 20
+minutes_per_round = 30
+max_rounds = 3
+loot_min = 15
+loot_max = 40
+perfect_multiplier = 1.5
+base_speed = 0.6
+base_zone_width = 0.3
+speed_increase_per_run = 0.1
+zone_shrink_per_run = 0.08
+max_speed = 1.4
+min_zone_width = 0.1

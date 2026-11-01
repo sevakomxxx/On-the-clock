@@ -1,3 +1,333 @@
 [gd_scene format=3 uid="uid://dhyug8lujv4dt"]
 
-[node name="Game" type="Node2D" unique_id=90218725]
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/city_map_placeholder.gd" id="2_city"]
+[ext_resource type="PackedScene" path="res://scenes/map_location.tscn" id="3_location"]
+[ext_resource type="Texture2D" path="res://assets/icons/home.png" id="4_home"]
+[ext_resource type="Texture2D" path="res://assets/icons/market.png" id="5_market"]
+[ext_resource type="Script" path="res://scripts/heist_data.gd" id="6_heist_data"]
+[ext_resource type="Resource" path="res://data/heists/pickpocket_market.tres" id="7_pickpocket"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="8_hud"]
+[ext_resource type="Texture2D" path="res://assets/icons/money.png" id="9_money"]
+[ext_resource type="Script" path="res://scripts/location_panel.gd" id="10_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/borders/panel-border-000.png" id="11_border"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="12_pause"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="Map" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CityBackground" type="Control" parent="Map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_city")
+
+[node name="Locations" type="Control" parent="Map"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Home" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 440.0
+offset_right = 370.0
+offset_bottom = 552.0
+id = &"home"
+display_name = "Home"
+description = "The cramped flat you share with your sister. Nothing to do here yet. Sleeping and cooking come in a later version."
+icon = ExtResource("4_home")
+
+[node name="Market" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 230.0
+offset_right = 840.0
+offset_bottom = 342.0
+id = &"market"
+display_name = "Market"
+description = "The open-air market. Crowded during the day, and crowds mean pockets."
+icon = ExtResource("5_market")
+heists = Array[ExtResource("6_heist_data")]([ExtResource("7_pickpocket")])
+
+[node name="HUD" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 72.0
+grow_horizontal = 2
+script = ExtResource("8_hud")
+
+[node name="Row" type="HBoxContainer" parent="HUD"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TimeIcon" type="TextureRect" parent="HUD/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeBox" type="VBoxContainer" parent="HUD/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="ClockLabel" type="Label" parent="HUD/Row/TimeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.74, 0.38, 1)
+theme_override_font_sizes/font_size = 26
+text = "08:00"
+
+[node name="DayLabel" type="Label" parent="HUD/Row/TimeBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.6, 1)
+theme_override_font_sizes/font_size = 15
+text = "Day 1 · Monday · Day"
+
+[node name="Spacer" type="Control" parent="HUD/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MoneyIcon" type="TextureRect" parent="HUD/Row"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("9_money")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="HUD/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "20 din"
+
+[node name="WaitButton" type="Button" parent="HUD/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Let an hour pass."
+text = "Wait 1 h"
+
+[node name="MenuButton" type="Button" parent="HUD/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Pause (Esc)"
+text = "Menu"
+
+[node name="LocationPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = 92.0
+offset_right = -20.0
+offset_bottom = -90.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"DecoratedPanel"
+script = ExtResource("10_panel")
+
+[node name="Border" type="NinePatchRect" parent="LocationPanel"]
+modulate = Color(0.93, 0.74, 0.38, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_border")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Margin" type="MarginContainer" parent="LocationPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Box" type="VBoxContainer" parent="LocationPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="LocationPanel/Margin/Box"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="LocationPanel/Margin/Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.74, 0.38, 1)
+theme_override_font_sizes/font_size = 28
+text = "Location"
+
+[node name="CloseButton" type="Button" parent="LocationPanel/Margin/Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Close"
+text = "X"
+
+[node name="Description" type="Label" parent="LocationPanel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.75, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Separator" type="HSeparator" parent="LocationPanel/Margin/Box"]
+layout_mode = 2
+
+[node name="Actions" type="VBoxContainer" parent="LocationPanel/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Toast" type="PanelContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -72.0
+offset_right = 320.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="Toast"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="."]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_pause")
+
+[node name="Dim" type="ColorRect" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu/Center"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"DecoratedPanel"
+
+[node name="Border" type="NinePatchRect" parent="PauseMenu/Center/Panel"]
+modulate = Color(0.93, 0.74, 0.38, 1)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_border")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Margin" type="MarginContainer" parent="PauseMenu/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="Box" type="VBoxContainer" parent="PauseMenu/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="PauseMenu/Center/Panel/Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.74, 0.38, 1)
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Resume"
+
+[node name="OptionsButton" type="Button" parent="PauseMenu/Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Options"
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu/Center/Panel/Margin/Box"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Quit to main menu"
+
+[node name="Note" type="Label" parent="PauseMenu/Center/Panel/Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.57, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "Progress isn't saved yet."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="PauseMenu/Center/Panel/Margin/Box/ResumeButton" to="PauseMenu" method="close"]
+[connection signal="pressed" from="PauseMenu/Center/Panel/Margin/Box/OptionsButton" to="PauseMenu" method="_on_options_button_pressed"]
+[connection signal="pressed" from="PauseMenu/Center/Panel/Margin/Box/MainMenuButton" to="PauseMenu" method="_on_main_menu_button_pressed"]
