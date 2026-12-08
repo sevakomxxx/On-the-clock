@@ -67,7 +67,8 @@ func _add_home_actions() -> void:
 		var portions := Food.PORTIONS_NEEDED[size]
 		var minutes := Needs.scale_time(Food.COOK_MINUTES[size])
 		var button := _add_button("Cook a %s  (%s, %s)" % [Food.SIZE_NAMES[size].to_lower(), _portions_text(portions), GameClock.format_duration(minutes)])
-		button.disabled = GameState.groceries < portions
+		if GameState.groceries < portions:
+			_make_unavailable(button, "Not enough groceries")
 		button.pressed.connect(func() -> void: cook_requested.emit(size))
 
 	_add_heading("Bed")
@@ -90,7 +91,8 @@ func _add_grocery_actions() -> void:
 	for portions in GROCERY_OPTIONS:
 		var price := portions * Food.PORTION_PRICE
 		var button := _add_button("Buy %s  (%s)" % [_portions_text(portions), GameState.format_money(price)])
-		button.disabled = not GameState.can_afford(price)
+		if not GameState.can_afford(price):
+			_make_unavailable(button, "Not enough money")
 		button.pressed.connect(func() -> void: groceries_requested.emit(portions))
 
 
@@ -101,7 +103,8 @@ func _add_food_stand_actions() -> void:
 		var price := Food.STAND_PRICES[size]
 		var minutes := Needs.scale_time(Food.STAND_MINUTES[size])
 		var button := _add_button("%s, %s  (%s, %s)" % [Food.STAND_FOOD_NAMES[size], Food.SIZE_NAMES[size].to_lower(), GameState.format_money(price), GameClock.format_duration(minutes)])
-		button.disabled = not GameState.can_afford(price)
+		if not GameState.can_afford(price):
+			_make_unavailable(button, "Not enough money")
 		button.pressed.connect(func() -> void: meal_requested.emit(size))
 
 
@@ -137,6 +140,12 @@ func _add_button(text: String) -> Button:
 	button.add_theme_font_size_override("font_size", 16)
 	actions.add_child(button)
 	return button
+
+
+## Greys out a button and says why, so it doesn't look broken.
+func _make_unavailable(button: Button, reason: String) -> void:
+	button.disabled = true
+	button.text += "\n" + reason
 
 
 func _add_heading(text: String) -> void:

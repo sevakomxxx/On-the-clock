@@ -14,7 +14,7 @@
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="12_pause"]
 [ext_resource type="Texture2D" path="res://assets/icons/target.png" id="13_target"]
 [ext_resource type="Texture2D" path="res://assets/icons/food.png" id="14_food"]
-[ext_resource type="Texture2D" path="res://assets/icons/energy.png" id="15_energy"]
+[ext_resource type="Texture2D" path="res://assets/icons/sleep.png" id="15_sleep"]
 [ext_resource type="Resource" path="res://data/heists/kiosk_till.tres" id="16_kiosk"]
 [ext_resource type="Resource" path="res://data/heists/bus_station.tres" id="17_bus"]
 
@@ -203,6 +203,7 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="HungerIcon" type="TextureRect" parent="HUD/Row/NeedsBox/HungerRow"]
+texture_filter = 2
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -221,10 +222,11 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="TiredIcon" type="TextureRect" parent="HUD/Row/NeedsBox/TiredRow"]
+texture_filter = 2
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("15_energy")
+texture = ExtResource("15_sleep")
 expand_mode = 1
 stretch_mode = 5
 
