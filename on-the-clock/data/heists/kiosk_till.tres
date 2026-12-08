@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HeistData" format=3]
+
+[ext_resource type="Script" path="res://scripts/heist_data.gd" id="1_heist"]
+
+[resource]
+script = ExtResource("1_heist")
+id = &"kiosk_till"
+display_name = "Grab from the till"
+description = "Wait until the kiosk owner turns his back, then reach for the till. One try, 40 minutes, more money. Miss and you run."
+open_from_hour = 7
+open_to_hour = 22
+minutes_per_round = 40
+max_rounds = 1
+loot_min = 40
+loot_max = 90
+perfect_multiplier = 1.5
+base_speed = 0.75
+base_zone_width = 0.24
+speed_increase_per_run = 0.12
+zone_shrink_per_run = 0.1
+max_speed = 1.5
+min_zone_width = 0.08
+round_name = "Grab"
+hit_text = "You grab a fistful of notes."
+perfect_text = "You empty the till!"
+miss_text = "The owner turns around! You run before he can grab you."

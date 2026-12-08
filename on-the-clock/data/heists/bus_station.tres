@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HeistData" format=3]
+
+[ext_resource type="Script" path="res://scripts/heist_data.gd" id="1_heist"]
+
+[resource]
+script = ExtResource("1_heist")
+id = &"bus_station"
+display_name = "Pickpocket commuters"
+description = "Crowded buses mean easy pockets, but small ones. Up to 4 commuters, 25 minutes each. Open early and late."
+open_from_hour = 5
+open_to_hour = 23
+minutes_per_round = 25
+max_rounds = 4
+loot_min = 10
+loot_max = 28
+perfect_multiplier = 1.5
+base_speed = 0.5
+base_zone_width = 0.32
+speed_increase_per_run = 0.08
+zone_shrink_per_run = 0.07
+max_speed = 1.3
+min_zone_width = 0.12
+round_name = "Commuter"
+hit_text = "You lift a wallet in the crush."
+perfect_text = "Clean lift, he didn't feel a thing!"
+miss_text = "Someone shouts \"Thief!\" You jump off the bus."

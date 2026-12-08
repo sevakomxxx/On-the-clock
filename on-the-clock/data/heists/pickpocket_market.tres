@@ -20,3 +20,7 @@ speed_increase_per_run = 0.1
 zone_shrink_per_run = 0.08
 max_speed = 1.4
 min_zone_width = 0.1
+round_name = "Mark"
+hit_text = "Got the wallet."
+perfect_text = "Perfect lift!"
+miss_text = "He felt your hand! You slip away into the crowd."

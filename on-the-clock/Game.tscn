@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/city_map_placeholder.gd" id="2_city"]
 [ext_resource type="PackedScene" path="res://scenes/map_location.tscn" id="3_location"]
 [ext_resource type="Texture2D" path="res://assets/icons/home.png" id="4_home"]
-[ext_resource type="Texture2D" path="res://assets/icons/market.png" id="5_market"]
+[ext_resource type="Texture2D" path="res://assets/icons/shop.png" id="5_shop"]
 [ext_resource type="Script" path="res://scripts/heist_data.gd" id="6_heist_data"]
 [ext_resource type="Resource" path="res://data/heists/pickpocket_market.tres" id="7_pickpocket"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="8_hud"]
@@ -12,6 +12,11 @@
 [ext_resource type="Script" path="res://scripts/location_panel.gd" id="10_panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/borders/panel-border-000.png" id="11_border"]
 [ext_resource type="Script" path="res://scripts/pause_menu.gd" id="12_pause"]
+[ext_resource type="Texture2D" path="res://assets/icons/target.png" id="13_target"]
+[ext_resource type="Texture2D" path="res://assets/icons/food.png" id="14_food"]
+[ext_resource type="Texture2D" path="res://assets/icons/energy.png" id="15_energy"]
+[ext_resource type="Resource" path="res://data/heists/kiosk_till.tres" id="16_kiosk"]
+[ext_resource type="Resource" path="res://data/heists/bus_station.tres" id="17_bus"]
 
 [node name="Game" type="Control"]
 layout_mode = 3
@@ -57,20 +62,73 @@ offset_right = 370.0
 offset_bottom = 552.0
 id = &"home"
 display_name = "Home"
-description = "The cramped flat you share with your sister. Nothing to do here yet. Sleeping and cooking come in a later version."
+description = "The cramped flat you share with your sister. Cook here, and sleep to save the game."
 icon = ExtResource("4_home")
+kind = 1
+
+[node name="Grocery" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 250.0
+offset_right = 200.0
+offset_bottom = 362.0
+id = &"grocery"
+display_name = "Grocery store"
+description = "A small samoposluga. Cheap food, but you have to cook it yourself."
+icon = ExtResource("5_shop")
+kind = 2
+open_from_hour = 7
+open_to_hour = 21
+
+[node name="BurekStand" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 300.0
+offset_right = 560.0
+offset_bottom = 412.0
+id = &"burek_stand"
+display_name = "Burek stand"
+description = "Hot food, ready right away. It smells like home, and it costs more."
+icon = ExtResource("14_food")
+kind = 3
+open_from_hour = 6
+open_to_hour = 24
+
+[node name="Kiosk" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 130.0
+offset_right = 520.0
+offset_bottom = 242.0
+id = &"kiosk"
+display_name = "Kiosk"
+description = "Newspapers, cigarettes and lottery tickets. The owner keeps the till right by the window."
+icon = ExtResource("13_target")
+heists = Array[ExtResource("6_heist_data")]([ExtResource("16_kiosk")])
 
 [node name="Market" parent="Map/Locations" instance=ExtResource("3_location")]
 layout_mode = 0
-offset_left = 700.0
+offset_left = 680.0
 offset_top = 230.0
-offset_right = 840.0
+offset_right = 820.0
 offset_bottom = 342.0
 id = &"market"
 display_name = "Market"
 description = "The open-air market. Crowded during the day, and crowds mean pockets."
-icon = ExtResource("5_market")
+icon = ExtResource("13_target")
 heists = Array[ExtResource("6_heist_data")]([ExtResource("7_pickpocket")])
+
+[node name="BusStation" parent="Map/Locations" instance=ExtResource("3_location")]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 450.0
+offset_right = 780.0
+offset_bottom = 562.0
+id = &"bus_station"
+display_name = "Bus station"
+description = "Packed buses to Leskovac and Nis, from early morning until late."
+icon = ExtResource("13_target")
+heists = Array[ExtResource("6_heist_data")]([ExtResource("17_bus")])
 
 [node name="HUD" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -111,6 +169,71 @@ theme_override_colors/font_color = Color(0.7, 0.67, 0.6, 1)
 theme_override_font_sizes/font_size = 15
 text = "Day 1 · Monday · Day"
 
+[node name="Separator1" type="VSeparator" parent="HUD/Row"]
+layout_mode = 2
+
+[node name="DebtBox" type="VBoxContainer" parent="HUD/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="DebtLabel" type="Label" parent="HUD/Row/DebtBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Week 1 of 4: pay 350 din"
+
+[node name="DueLabel" type="Label" parent="HUD/Row/DebtBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.67, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "Sunday 20:00"
+
+[node name="Separator2" type="VSeparator" parent="HUD/Row"]
+layout_mode = 2
+
+[node name="NeedsBox" type="VBoxContainer" parent="HUD/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="HungerRow" type="HBoxContainer" parent="HUD/Row/NeedsBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HungerIcon" type="TextureRect" parent="HUD/Row/NeedsBox/HungerRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("14_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HungerLabel" type="Label" parent="HUD/Row/NeedsBox/HungerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Hunger: Full"
+
+[node name="TiredRow" type="HBoxContainer" parent="HUD/Row/NeedsBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TiredIcon" type="TextureRect" parent="HUD/Row/NeedsBox/TiredRow"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("15_energy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TiredLabel" type="Label" parent="HUD/Row/NeedsBox/TiredRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Sleep: Rested"
+
 [node name="Spacer" type="Control" parent="HUD/Row"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -126,7 +249,7 @@ stretch_mode = 5
 
 [node name="MoneyLabel" type="Label" parent="HUD/Row"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(110, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "20 din"
@@ -151,10 +274,10 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = 92.0
+offset_left = -440.0
+offset_top = 88.0
 offset_right = -20.0
-offset_bottom = -90.0
+offset_bottom = -86.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_type_variation = &"DecoratedPanel"
@@ -172,14 +295,14 @@ patch_margin_bottom = 16
 
 [node name="Margin" type="MarginContainer" parent="LocationPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
 
 [node name="Box" type="VBoxContainer" parent="LocationPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="Header" type="HBoxContainer" parent="LocationPanel/Margin/Box"]
 layout_mode = 2
@@ -208,10 +331,16 @@ autowrap_mode = 3
 [node name="Separator" type="HSeparator" parent="LocationPanel/Margin/Box"]
 layout_mode = 2
 
-[node name="Actions" type="VBoxContainer" parent="LocationPanel/Margin/Box"]
+[node name="Scroll" type="ScrollContainer" parent="LocationPanel/Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Actions" type="VBoxContainer" parent="LocationPanel/Margin/Box/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 10
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
 [node name="Overlay" type="Control" parent="."]
 layout_mode = 1
@@ -230,9 +359,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -320.0
+offset_left = -380.0
 offset_top = -72.0
-offset_right = 320.0
+offset_right = 380.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -325,7 +454,7 @@ text = "Quit to main menu"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.57, 0.52, 1)
 theme_override_font_sizes/font_size = 14
-text = "Progress isn't saved yet."
+text = "You can save the game after sleeping."
 horizontal_alignment = 1
 
 [connection signal="pressed" from="PauseMenu/Center/Panel/Margin/Box/ResumeButton" to="PauseMenu" method="close"]

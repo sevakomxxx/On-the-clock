@@ -1,7 +1,9 @@
 extends Node
 ## The in-game clock. Time only moves when the player does something
-## (walking, heists, waiting): call GameClock.advance(minutes).
+## (walking, heists, eating, sleeping, waiting): call GameClock.advance(minutes).
 
+## Emitted first, with how many minutes passed. Needs uses it for hunger and tiredness.
+signal time_advanced(minutes: int)
 signal time_changed(total_minutes: int)
 signal day_changed(day: int)
 
@@ -27,6 +29,7 @@ func advance(minutes: int) -> void:
 		return
 	var old_day := get_day()
 	total_minutes += minutes
+	time_advanced.emit(minutes)
 	time_changed.emit(total_minutes)
 	if get_day() != old_day:
 		day_changed.emit(get_day())
@@ -35,6 +38,11 @@ func advance(minutes: int) -> void:
 ## Day number, starting at 1.
 func get_day() -> int:
 	return floori(total_minutes / float(MINUTES_PER_DAY)) + 1
+
+
+## Week number, starting at 1 (days 1–7 are week 1).
+func get_week() -> int:
+	return floori((get_day() - 1) / 7.0) + 1
 
 
 func get_hour() -> int:
@@ -51,6 +59,12 @@ func get_weekday_name() -> String:
 
 func get_time_text() -> String:
 	return "%02d:%02d" % [get_hour(), get_minute()]
+
+
+## The clock time it will be after some minutes, e.g. "06:30".
+func get_time_text_after(minutes: int) -> String:
+	var minute_of_day := (total_minutes + minutes) % MINUTES_PER_DAY
+	return "%02d:%02d" % [floori(minute_of_day / 60.0), minute_of_day % 60]
 
 
 ## Index into PERIOD_NAMES for the current hour.
@@ -84,6 +98,11 @@ func minutes_until(hour: int) -> int:
 	return diff
 
 
+## Clock minutes for a given day and hour, e.g. minutes_at(7, 20) is Sunday 20:00 of week 1.
+func minutes_at(day: int, hour: int) -> int:
+	return (day - 1) * MINUTES_PER_DAY + hour * 60
+
+
 ## "45 min", "1 h", "2 h 30 min"
 func format_duration(minutes: int) -> String:
 	var hours := floori(minutes / 60.0)
@@ -93,3 +112,21 @@ func format_duration(minutes: int) -> String:
 	if rest == 0:
 		return "%d h" % hours
 	return "%d h %d min" % [hours, rest]
+
+
+## Like format_duration, but counts days too: "2 days 4 h".
+func format_long_duration(minutes: int) -> String:
+	var days := floori(minutes / float(MINUTES_PER_DAY))
+	if days == 0:
+		return format_duration(minutes)
+	var hours := floori((minutes % MINUTES_PER_DAY) / 60.0)
+	return "%d day%s %d h" % [days, "" if days == 1 else "s", hours]
+
+
+func get_save_data() -> Dictionary:
+	return {"total_minutes": total_minutes}
+
+
+func load_save_data(data: Dictionary) -> void:
+	total_minutes = int(data.get("total_minutes", START_HOUR * 60))
+	time_changed.emit(total_minutes)

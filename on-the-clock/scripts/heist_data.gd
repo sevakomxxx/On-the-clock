@@ -12,7 +12,7 @@ extends Resource
 @export_range(0, 23) var open_from_hour := 8
 ## ...until this hour (not included). Can wrap past midnight, e.g. 22 -> 4.
 @export_range(0, 24) var open_to_hour := 20
-## In-game minutes each round (each mark) takes.
+## In-game minutes each round takes.
 @export var minutes_per_round := 30
 @export var max_rounds := 3
 
@@ -33,6 +33,13 @@ extends Resource
 @export var zone_shrink_per_run := 0.08
 @export var max_speed := 1.4
 @export var min_zone_width := 0.1
+
+@export_group("Texts")
+## What one round is called: "Mark" shows as "Mark 1 of 3".
+@export var round_name := "Mark"
+@export var hit_text := "Got the wallet."
+@export var perfect_text := "Perfect lift!"
+@export var miss_text := "He felt your hand! You slip away into the crowd."
 
 
 func is_open(hour: int) -> bool:

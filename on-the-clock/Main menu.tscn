@@ -75,11 +75,17 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="Start" type="Button" parent="Center/Panel/Margin/Box"]
+[node name="NewGame" type="Button" parent="Center/Panel/Margin/Box"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "Start"
+text = "New game"
+
+[node name="Continue" type="Button" parent="Center/Panel/Margin/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Continue"
 
 [node name="Option" type="Button" parent="Center/Panel/Margin/Box"]
 unique_name_in_owner = true
@@ -107,9 +113,10 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.6, 0.58, 0.54, 1)
 theme_override_font_sizes/font_size = 14
-text = "v0.2 prototype"
+text = "v0.4 prototype"
 horizontal_alignment = 2
 
-[connection signal="pressed" from="Center/Panel/Margin/Box/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/Box/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Center/Panel/Margin/Box/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/Box/Option" to="." method="_on_option_pressed"]
 [connection signal="pressed" from="Center/Panel/Margin/Box/Quit" to="." method="_on_quit_pressed"]

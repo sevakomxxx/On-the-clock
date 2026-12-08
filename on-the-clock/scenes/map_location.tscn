@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/map_location.gd" id="1_loc"]
 [ext_resource type="Texture2D" path="res://assets/icons/marker.png" id="2_marker"]
-[ext_resource type="Texture2D" path="res://assets/icons/market.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/icons/target.png" id="3_icon"]
 
 [node name="MapLocation" type="Control"]
 layout_mode = 3
