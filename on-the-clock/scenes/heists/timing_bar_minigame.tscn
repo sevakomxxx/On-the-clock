@@ -36,6 +36,7 @@ layout_mode = 2
 theme_type_variation = &"DecoratedPanel"
 
 [node name="Border" type="NinePatchRect" parent="Center/Panel"]
+texture_filter = 1
 modulate = Color(0.93, 0.74, 0.38, 1)
 layout_mode = 2
 mouse_filter = 2

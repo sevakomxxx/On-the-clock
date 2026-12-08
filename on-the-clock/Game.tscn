@@ -143,6 +143,7 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="TimeIcon" type="TextureRect" parent="HUD/Row"]
+texture_filter = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
@@ -203,7 +204,6 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="HungerIcon" type="TextureRect" parent="HUD/Row/NeedsBox/HungerRow"]
-texture_filter = 2
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -222,7 +222,6 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="TiredIcon" type="TextureRect" parent="HUD/Row/NeedsBox/TiredRow"]
-texture_filter = 2
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -286,6 +285,7 @@ theme_type_variation = &"DecoratedPanel"
 script = ExtResource("10_panel")
 
 [node name="Border" type="NinePatchRect" parent="LocationPanel"]
+texture_filter = 1
 modulate = Color(0.93, 0.74, 0.38, 1)
 layout_mode = 2
 mouse_filter = 2
@@ -408,6 +408,7 @@ layout_mode = 2
 theme_type_variation = &"DecoratedPanel"
 
 [node name="Border" type="NinePatchRect" parent="PauseMenu/Center/Panel"]
+texture_filter = 1
 modulate = Color(0.93, 0.74, 0.38, 1)
 layout_mode = 2
 mouse_filter = 2
