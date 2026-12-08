@@ -9,7 +9,8 @@ signal chosen(index: int)
 @onready var buttons_box: HBoxContainer = %Buttons
 
 
-func setup(title: String, text: String, buttons: Array[String]) -> void:
+## focus_index is the button that Enter presses (for a risky choice, make it the safe one).
+func setup(title: String, text: String, buttons: Array[String], focus_index := 0) -> void:
 	title_label.text = title
 	text_label.text = text
 	for i in buttons.size():
@@ -18,7 +19,8 @@ func setup(title: String, text: String, buttons: Array[String]) -> void:
 		button.custom_minimum_size = Vector2(180, 44)
 		button.pressed.connect(_choose.bind(i))
 		buttons_box.add_child(button)
-	buttons_box.get_child(0).grab_focus()
+	# hide_focus: no gold outline until the player uses the keyboard.
+	buttons_box.get_child(focus_index).grab_focus(true)
 
 
 func _choose(index: int) -> void:

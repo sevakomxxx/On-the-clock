@@ -20,7 +20,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	show()
 	get_tree().paused = true
-	%ResumeButton.grab_focus()
+	%ResumeButton.grab_focus(true)
 
 
 func close() -> void:
@@ -31,7 +31,7 @@ func close() -> void:
 func _on_options_button_pressed() -> void:
 	var options := OPTIONS_SCENE.instantiate()
 	add_child(options)
-	options.closed.connect(%OptionsButton.grab_focus)
+	options.closed.connect(%OptionsButton.grab_focus.bind(true))
 
 
 func _on_main_menu_button_pressed() -> void:

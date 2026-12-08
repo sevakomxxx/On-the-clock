@@ -95,7 +95,7 @@ func get_current_quota() -> int:
 
 ## When the next payment is due, in GameClock minutes.
 func get_next_payday_minutes() -> int:
-	return GameClock.minutes_at((weeks_paid + 1) * PAYDAY_WEEKDAY, PAYDAY_HOUR)
+	return GameClock.minutes_at(weeks_paid * GameClock.WEEKDAYS.size() + PAYDAY_WEEKDAY, PAYDAY_HOUR)
 
 
 func is_payday_due() -> bool:

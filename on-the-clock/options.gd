@@ -15,7 +15,7 @@ func _ready() -> void:
 	music_slider.set_value_no_signal(Settings.volumes["Music"])
 	sfx_slider.set_value_no_signal(Settings.volumes["SFX"])
 	fullscreen_check.set_pressed_no_signal(Settings.fullscreen)
-	%Back.grab_focus()
+	%Back.grab_focus(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:

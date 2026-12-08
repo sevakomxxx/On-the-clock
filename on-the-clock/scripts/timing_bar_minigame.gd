@@ -98,7 +98,7 @@ func _resolve(result: TimingBar.Result) -> void:
 	next_button.show()
 	leave_button.text = "Walk away"
 	leave_button.show()
-	next_button.grab_focus()
+	next_button.grab_focus(true)
 	_update_summary()
 
 
@@ -108,7 +108,7 @@ func _end_heist() -> void:
 	next_button.hide()
 	leave_button.text = "Leave"
 	leave_button.show()
-	leave_button.grab_focus()
+	leave_button.grab_focus(true)
 	_update_summary()
 
 

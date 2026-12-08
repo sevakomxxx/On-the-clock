@@ -74,10 +74,10 @@ func _update_debt() -> void:
 		due_label.text = ""
 		return
 	var quota := GameState.get_current_quota()
-	debt_label.text = "Week %d of %d: pay %s" % [GameState.weeks_paid + 1, GameState.get_total_weeks(), GameState.format_money(quota)]
+	debt_label.text = "Debt to pay: %s" % GameState.format_money(quota)
 	debt_label.add_theme_color_override("font_color", NORMAL_COLOR if GameState.money >= quota else DANGER_COLOR)
-	var minutes_left := maxi(GameState.get_next_payday_minutes() - GameClock.total_minutes, 0)
-	due_label.text = "Sunday 20:00 · in %s" % GameClock.format_long_duration(minutes_left)
+	var payday_weekday := GameClock.get_weekday_name_at(GameState.get_next_payday_minutes())
+	due_label.text = "By: %s %02d:00" % [payday_weekday, GameState.PAYDAY_HOUR]
 
 
 func _update_needs() -> void:

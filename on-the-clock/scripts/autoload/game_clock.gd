@@ -54,7 +54,12 @@ func get_minute() -> int:
 
 
 func get_weekday_name() -> String:
-	return WEEKDAYS[(get_day() - 1) % WEEKDAYS.size()]
+	return get_weekday_name_at(total_minutes)
+
+
+## The weekday at a point in time (in minutes since the game started).
+func get_weekday_name_at(minutes: int) -> String:
+	return WEEKDAYS[floori(minutes / float(MINUTES_PER_DAY)) % WEEKDAYS.size()]
 
 
 func get_time_text() -> String:

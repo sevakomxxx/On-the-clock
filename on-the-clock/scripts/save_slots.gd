@@ -29,10 +29,11 @@ func open_for_saving() -> void:
 		var button := _add_slot_button(text, slot)
 		if data.is_empty() and first_empty == null:
 			first_empty = button
+	# hide_focus: keyboard still works, but no gold outline until the player uses the keyboard.
 	if first_empty:
-		first_empty.grab_focus()
+		first_empty.grab_focus(true)
 	else:
-		close_button.grab_focus()
+		close_button.grab_focus(true)
 
 
 func open_for_loading() -> void:
@@ -41,17 +42,14 @@ func open_for_loading() -> void:
 	var used := SaveSystem.get_used_slots()
 	if used.is_empty():
 		hint_label.text = "No saves yet. The game saves when you sleep."
-		close_button.grab_focus()
+		close_button.grab_focus(true)
 		return
 	hint_label.text = "Your saves, newest first."
 	for i in used.size():
 		var slot := used[i]
-		var text := "Slot %d  ·  %s" % [slot, SaveSystem.describe(SaveSystem.read_slot(slot))]
+		var button := _add_slot_button("Slot %d  ·  %s" % [slot, SaveSystem.describe(SaveSystem.read_slot(slot))], slot)
 		if i == 0:
-			text = "NEWEST  ·  " + text
-		var button := _add_slot_button(text, slot)
-		if i == 0:
-			button.grab_focus()
+			button.grab_focus(true)
 
 
 func _add_slot_button(text: String, slot: int) -> Button:

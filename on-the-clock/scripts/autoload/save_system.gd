@@ -74,17 +74,24 @@ func has_saves() -> bool:
 	return not get_used_slots().is_empty()
 
 
-## One line about a save, e.g. "Day 3 (Wednesday) 08:00 · Week 1 · 240 din · saved 8 Dec 18:22".
+## One line about a save, e.g. "Day 3 (Wednesday) 08:00 · Week 1 · saved 8 Dec 18:22".
 func describe(data: Dictionary) -> String:
 	var summary: Dictionary = data.get("summary", {})
-	return "Day %d (%s) %s  ·  Week %d  ·  %s  ·  saved %s" % [
+	return "Day %d (%s) %s  ·  Week %d  ·  saved %s" % [
 		int(summary.get("day", 1)),
 		str(summary.get("weekday", "")),
 		str(summary.get("time", "")),
 		int(summary.get("week", 1)),
-		GameState.format_money(int(summary.get("money", 0))),
 		_format_saved_at(int(data.get("saved_at", 0))),
 	]
+
+
+## Deletes every save. Used when the player starts a new game.
+func delete_all_saves() -> void:
+	for slot in range(1, SLOT_COUNT + 1):
+		var path := get_slot_path(slot)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 
 
 func _format_saved_at(unix_time: int) -> String:
